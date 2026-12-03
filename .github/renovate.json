@@ -24,25 +24,23 @@
       "automerge": true
     },
     {
-      "description": "Batch routine Knip and test-tool patches once a week on develop.",
+      "description": "Create or refresh ordinary develop updates only on Mondays (UTC).",
       "matchBaseBranches": ["develop"],
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["devDependencies"],
-      "matchPackageNames": [
-        "knip",
-        "vitest",
-        "@vitest/coverage-v8",
-        "@testing-library/jest-dom",
-        "@testing-library/react",
-        "happy-dom"
-      ],
-      "matchUpdateTypes": ["patch"],
       "matchJsonata": ["$not(isVulnerabilityAlert = true)"],
-      "groupName": "weekly dev-tool patches",
-      "groupSlug": "weekly-dev-tool-patches",
       "timezone": "Etc/UTC",
       "schedule": ["* * * * 1"],
       "updateNotScheduled": false
+    },
+    {
+      "description": "Batch routine npm dev-dependency minors and patches on develop.",
+      "matchBaseBranches": ["develop"],
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchJsonata": ["$not(isVulnerabilityAlert = true)"],
+      "groupName": "weekly dev dependency updates",
+      "groupSlug": "weekly-dev-tool-patches",
+      "separateMinorPatch": false
     },
     {
       "description": "Wait for Dependency Dashboard approval before opening ordinary major updates on develop.",
