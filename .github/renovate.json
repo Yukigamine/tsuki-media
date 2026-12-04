@@ -39,8 +39,7 @@
       "matchUpdateTypes": ["minor", "patch"],
       "matchJsonata": ["$not(isVulnerabilityAlert = true)"],
       "groupName": "weekly dev dependency updates",
-      "groupSlug": "weekly-dev-tool-patches",
-      "separateMinorPatch": false
+      "groupSlug": "weekly-dev-tool-patches"
     },
     {
       "description": "Wait for Dependency Dashboard approval before opening ordinary major updates on develop.",
