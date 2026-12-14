@@ -21,7 +21,10 @@
     {
       "matchBaseBranches": ["develop"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "ignoreTests": false
     },
     {
       "description": "Create or refresh ordinary develop updates only on Mondays (UTC).",
@@ -39,7 +42,7 @@
       "matchUpdateTypes": ["minor", "patch"],
       "matchJsonata": ["$not(isVulnerabilityAlert = true)"],
       "groupName": "weekly dev dependency updates",
-      "groupSlug": "weekly-dev-tool-patches"
+      "groupSlug": "weekly-dev-dependency-updates"
     },
     {
       "description": "Wait for Dependency Dashboard approval before opening ordinary major updates on develop.",
